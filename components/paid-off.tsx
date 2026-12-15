@@ -9,23 +9,11 @@ type PaidEntry = {
 };
 
 /**
- * Things that went beyond a portfolio piece: a client paid for the work, or
- * strangers paid to keep using it. Deliberately light on numbers — the point is
- * that people found these useful enough to pay for, not a revenue dashboard.
+ * Things that went beyond a portfolio piece: people paid to keep using them.
+ * Deliberately light on numbers — the point is that these were useful enough
+ * to pay for, not a revenue dashboard.
  */
 const ENTRIES: PaidEntry[] = [
-  {
-    name: "Chauhan Sports",
-    kind: "Paid client work",
-    line: "A brand and storefront for a family sports retailer.",
-    url: "https://www.chauhansports.com",
-  },
-  {
-    name: "The Resolute Mind",
-    kind: "Paid client work",
-    line: "A site that turns curious visitors into bookings.",
-    url: "https://www.theresolutemind.in",
-  },
   {
     name: "SubPIP",
     kind: "Paying customers",

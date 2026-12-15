@@ -235,8 +235,8 @@ export function HomePage({ trips }: { trips: Trip[] }) {
           <SectionHeading index="05 / What Paid Off">That paid off</SectionHeading>
           <Reveal>
             <p className="mt-14 max-w-2xl text-2xl leading-snug text-muted-foreground">
-              Not everything I build stays a portfolio piece. Some of it paid the bills — clients I
-              worked with, and people who kept paying to use what I made.
+              Not everything I build stays a portfolio piece. These are the ones people chose to pay
+              for — subscriptions and optional Pro plans on tools they kept using.
             </p>
           </Reveal>
           <Reveal className="mt-10">
