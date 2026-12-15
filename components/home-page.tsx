@@ -24,6 +24,7 @@ import { Magnetic } from "@/components/magnetic";
 import { TechGrid } from "@/components/tech-grid";
 import { ExperienceList } from "@/components/experience";
 import { ShowcaseList, type ShowcaseEntry } from "@/components/showcase-list";
+import { PaidOff } from "@/components/paid-off";
 import { FilmStrips } from "@/components/gallery/film-strips";
 
 const WORK: ShowcaseEntry[] = [
@@ -32,12 +33,12 @@ const WORK: ShowcaseEntry[] = [
     url: "https://www.chauhansports.com",
     period: "August 2025 — Present",
     blurb:
-      "Complete brand build for a sports retailer — website, logo, visiting cards, and a consistent identity across social platforms.",
-    tags: ["Web Design", "Branding", "Logo Design", "Social Media"],
+      "A full brand build for a sports retailer: a catalogue that makes 10m match gear easy to browse, with the logo, visiting cards and social identity to match.",
+    tags: ["Web Design", "E-commerce", "Branding", "Social Media"],
     images: [
-      { src: "/chauhan/home.png", alt: "Chauhan Sports home page" },
-      { src: "/chauhan/catalogue.png", alt: "Chauhan Sports product carousel" },
-      { src: "/chauhan/departments.png", alt: "Chauhan Sports departments" },
+      { src: "/chauhan/home.jpg", alt: "Chauhan Sports home page" },
+      { src: "/chauhan/catalogue.jpg", alt: "Chauhan Sports product catalogue" },
+      { src: "/chauhan/departments.jpg", alt: "Chauhan Sports featured air rifles" },
     ],
   },
   {
@@ -45,12 +46,12 @@ const WORK: ShowcaseEntry[] = [
     url: "https://www.theresolutemind.in",
     period: "January 2025 — Present",
     blurb:
-      "Official website with clean visual design and an intuitive, responsive experience that stays consistent across devices.",
-    tags: ["Web Design", "UI/UX", "Responsive"],
+      "A calm, fast site for a sport and performance psychologist — services, pricing and a booking flow that works as well on a phone as it does on a laptop.",
+    tags: ["Web Design", "UI/UX", "Responsive", "Booking"],
     images: [
-      { src: "/resolute/i1.png", alt: "The Resolute Mind - Screenshot 1" },
-      { src: "/resolute/i4.png", alt: "The Resolute Mind - Screenshot 2" },
-      { src: "/resolute/i3.png", alt: "The Resolute Mind - Screenshot 3" },
+      { src: "/resolute/i1.jpg", alt: "The Resolute Mind home page" },
+      { src: "/resolute/i2.jpg", alt: "The Resolute Mind — how it works" },
+      { src: "/resolute/i3.jpg", alt: "The Resolute Mind — services and about" },
     ],
   },
 ];
@@ -58,30 +59,31 @@ const WORK: ShowcaseEntry[] = [
 const PROJECTS: ShowcaseEntry[] = [
   {
     title: "Forgestack",
-    url: "https://forgestack.vercel.app/",
+    url: "https://forgestack.vercel.app",
     repo: "https://github.com/tmonga2208/create-forgestack",
     period: "January 2025 — Present",
     blurb:
-      "A full-stack starter framework with a guided CLI and opinionated defaults — from empty folder to real features, faster.",
+      "A full-stack starter with a guided CLI and opinionated defaults — one command gives you a Next.js app with Firebase auth, database and storage already wired up.",
     tags: ["TypeScript", "CLI", "Full-stack", "Open Source"],
     images: [
-      { src: "/forge/home.png", alt: "Forgestack home page" },
-      { src: "/forge/i2.png", alt: "Forgestack - Screenshot 2" },
-      { src: "/forge/i3.png", alt: "Forgestack - Screenshot 3" },
+      { src: "/forge/home.jpg", alt: "Forgestack home page" },
+      { src: "/forge/i2.jpg", alt: "Forgestack features and components" },
+      { src: "/forge/i3.jpg", alt: "Forgestack getting-started guide" },
     ],
   },
   {
     title: "SubPIP",
     url: "https://subpip.online",
     repo: "https://github.com/tmonga2208/Subpip",
-    period: "January 2025",
+    period: "January 2025 — Present",
     blurb:
-      "A floating always-on-top video player with playback controls and seamlessly integrated subtitles. It has made money, too.",
-    tags: ["React", "Picture-in-Picture", "Subtitles", "Revenue"],
+      "A floating always-on-top player that keeps subtitles with the film — now on Mac too, with captions you can look up and pace line by line. Paid plans, and it has made money too.",
+    tags: ["React", "Picture-in-Picture", "Mac app", "Revenue"],
     images: [
-      { src: "/subpip/home.png", alt: "SubPIP home page" },
-      { src: "/subpip/demos.png", alt: "SubPIP demo recordings" },
-      { src: "/subpip/closer-look.png", alt: "SubPIP window and popup" },
+      { src: "/subpip/home.jpg", alt: "SubPIP home page" },
+      { src: "/subpip/demos.jpg", alt: "SubPIP window and caption styling demos" },
+      { src: "/subpip/closer-look.jpg", alt: "SubPIP premium caption tools" },
+      { src: "/subpip/mac.jpg", alt: "SubPIP Mac app in the menu bar" },
     ],
   },
   {
@@ -99,17 +101,32 @@ const PROJECTS: ShowcaseEntry[] = [
     ],
   },
   {
+    title: "Katha",
+    url: "https://katha.space",
+    repo: "https://github.com/tmonga2208/katha",
+    period: "November 2026 — Present",
+    blurb:
+      "Stories from Hindu mythology to read and listen to, in English and Hindi. The app keeps reading progress on the device; the site makes all 56 chapters findable.",
+    tags: ["Flutter", "English + Hindi", "App + Web", "Subscriptions"],
+    images: [
+      { src: "/katha/home.jpg", alt: "Katha website home page" },
+      { src: "/katha/stories.jpg", alt: "Katha story collections" },
+      { src: "/katha/story.jpg", alt: "A Katha story page" },
+      { src: "/katha/favourites.jpg", alt: "Beyond Katha — books and films we love" },
+    ],
+  },
+  {
     title: "StillBlock",
-    url: "https://stillpage-sigma.vercel.app",
+    url: "https://stillblock.vercel.app",
     isNew: true,
     period: "November 2026",
     blurb:
-      "A browser extension that blocks ads, trackers and malware sites, then hides the empty spaces they leave behind. No account, and nothing leaves your browser.",
+      "A browser extension that blocks ads, trackers and malware sites, then hides the empty spaces they leave behind. Free to use, with an optional Pro plan — no account, and nothing leaves your browser.",
     tags: ["Browser Extension", "WXT", "TypeScript", "Privacy"],
     images: [
-      { src: "/stillblock/home.png", alt: "StillBlock home page" },
-      { src: "/stillblock/demo.png", alt: "StillBlock demo on a mock news page" },
-      { src: "/stillblock/plans.png", alt: "StillBlock Free and Pro plans" },
+      { src: "/stillblock/home.jpg", alt: "StillBlock home page" },
+      { src: "/stillblock/demo.jpg", alt: "StillBlock demo on a mock news page" },
+      { src: "/stillblock/plans.jpg", alt: "StillBlock Pro plans and checkout" },
     ],
   },
 ];
@@ -213,6 +230,20 @@ export function HomePage({ trips }: { trips: Trip[] }) {
           </Reveal>
         </section>
 
+        {/* 05 — Things that paid off */}
+        <section id="paid-off" className="scroll-mt-24 px-6 pt-24 md:px-10 md:pt-32">
+          <SectionHeading index="05 / What Paid Off">That paid off</SectionHeading>
+          <Reveal>
+            <p className="mt-14 max-w-2xl text-2xl leading-snug text-muted-foreground">
+              Not everything I build stays a portfolio piece. Some of it paid the bills — clients I
+              worked with, and people who kept paying to use what I made.
+            </p>
+          </Reveal>
+          <Reveal className="mt-10">
+            <PaidOff />
+          </Reveal>
+        </section>
+
         {/* Scroll faster and the band speeds up with you. Two single-row bands so the
             second, running the other way, can be outlined in the accent colour. */}
         <div aria-hidden className="select-none pt-24 text-foreground/90 md:pt-32">
@@ -228,17 +259,17 @@ export function HomePage({ trips }: { trips: Trip[] }) {
           />
         </div>
 
-        {/* 05 — Stack */}
+        {/* 06 — Stack */}
         <section id="stack" className="scroll-mt-24 px-6 py-24 md:px-10 md:py-32">
-          <SectionHeading index="05 / Tools of the Trade">Stack</SectionHeading>
+          <SectionHeading index="06 / Tools of the Trade">Stack</SectionHeading>
           <Reveal className="mt-14">
             <TechGrid />
           </Reveal>
         </section>
 
-        {/* 06 — Beyond the code */}
+        {/* 07 — Beyond the code */}
         <section id="travel" className="scroll-mt-24 px-6 pb-24 md:px-10 md:pb-32">
-          <SectionHeading index="06 / Beyond the Code">Travel</SectionHeading>
+          <SectionHeading index="07 / Beyond the Code">Travel</SectionHeading>
           <Reveal>
             <p className="mt-14 max-w-2xl text-2xl leading-snug text-muted-foreground">
               Some places I&apos;ve been. Pick a pin, or open a photo pile.
@@ -247,21 +278,21 @@ export function HomePage({ trips }: { trips: Trip[] }) {
           <TravelSection trips={trips} />
         </section>
 
-        {/* 07 — Gallery */}
+        {/* 08 — Gallery */}
         <section id="gallery" className="scroll-mt-24 pb-24 md:pb-32">
           <div className="px-6 md:px-10">
-            <SectionHeading index="07 / Moments">My Gallery</SectionHeading>
+            <SectionHeading index="08 / Moments">My Gallery</SectionHeading>
           </div>
           <div className="mt-8 md:mt-10">
             <FilmStrips />
           </div>
         </section>
 
-        {/* 08 — Contact */}
+        {/* 09 — Contact */}
         <section id="contact" className="scroll-mt-24 border-t border-border px-6 py-24 md:px-10 md:py-32">
           <Reveal>
             <p className="mb-10 text-xs uppercase tracking-[0.25em] text-muted-foreground">
-              08 / Contact
+              09 / Contact
             </p>
           </Reveal>
           <Reveal>

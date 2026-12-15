@@ -3,6 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   ArrowRight,
+  BadgeCheck,
   BookOpen,
   Briefcase,
   Camera,
@@ -88,6 +89,7 @@ export function CommandPalette() {
       { id: "experience", group: "Go to", label: "Experience", icon: Briefcase, keywords: "work history jobs", run: goTo("experience") },
       { id: "work", group: "Go to", label: "Selected work", icon: Layers, keywords: "clients", run: goTo("work") },
       { id: "projects", group: "Go to", label: "Projects", icon: Code2, keywords: "built side", run: goTo("projects") },
+      { id: "paid-off", group: "Go to", label: "That paid off", icon: BadgeCheck, keywords: "revenue money customers clients paid", run: goTo("paid-off") },
       { id: "stack", group: "Go to", label: "Stack", icon: Layers, keywords: "tools tech skills", run: goTo("stack") },
       { id: "travel", group: "Go to", label: "Travel", icon: MapIcon, keywords: "trips map places", run: goTo("travel") },
       { id: "gallery", group: "Go to", label: "Gallery", icon: Camera, keywords: "photos moments", run: goTo("gallery") },
