@@ -10,7 +10,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { openCommandPalette } from "@/components/command-palette";
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/contact";
 
-type NavItem = { label: string; wideOnly?: boolean } & (
+type NavItem = { label: string } & (
   | { section: string }
   | { href: string }
 );
@@ -19,8 +19,6 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Experience", section: "experience" },
   { label: "Work", section: "work" },
   { label: "Projects", section: "projects" },
-  // Only room for this one from xl up; smaller screens get it in the menu.
-  { label: "Paid off", section: "paid-off", wideOnly: true },
   { label: "Stack", section: "stack" },
   { label: "Travel", section: "travel" },
   { label: "Library", href: "/library" },
@@ -69,7 +67,6 @@ const MENU_ITEMS: (NavItem & { image: string })[] = [
   { label: "Experience", section: "experience", image: "/resolute/i1.jpg" },
   { label: "Work", section: "work", image: "/chauhan/home.jpg" },
   { label: "Projects", section: "projects", image: "/forge/home.jpg" },
-  { label: "Paid off", section: "paid-off", image: "/subpip/demos.jpg" },
   { label: "Travel", section: "travel", image: "/travel/t1.JPG" },
   { label: "Gallery", section: "gallery", image: "/gallery/g05.jpg" },
   { label: "Library", href: "/library", image: "/img3.JPG" },
@@ -109,7 +106,7 @@ export function SiteNav() {
                 key={item.label}
                 href={hrefFor(item)}
                 aria-current={current || undefined}
-                className={`link-underline transition-colors hover:text-brand ${item.wideOnly ? "hidden xl:inline" : ""} ${current ? "text-brand" : ""}`}
+                className={`link-underline transition-colors hover:text-brand ${current ? "text-brand" : ""}`}
               >
                 {item.label}
                 {/* Slides from item to item as you scroll. */}

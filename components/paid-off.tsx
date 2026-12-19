@@ -20,17 +20,11 @@ const ENTRIES: PaidEntry[] = [
     line: "Premium captions, bought by people who use them every day.",
     url: "https://subpip.online",
   },
-  {
-    name: "StillBlock",
-    kind: "Paid plans",
-    line: "An optional Pro tier on a free privacy tool.",
-    url: "https://stillblock.vercel.app",
-  },
 ];
 
 export function PaidOff() {
   return (
-    <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
+    <div className={`grid gap-px overflow-hidden rounded-2xl border border-border bg-border ${ENTRIES.length > 1 ? "sm:grid-cols-2" : ""}`}>
       {ENTRIES.map((entry) => (
         <Link
           key={entry.name}
