@@ -23,6 +23,9 @@ const LABEL = "text-xs uppercase tracking-[0.25em] text-muted-foreground";
 const SELECT =
   "h-9 rounded-md border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50 dark:bg-input/30";
 
+const NOW_LINE_MAX = 160;
+const NOW_LINE_HINT = "so my goals can stop fitting on a sticky note";
+
 async function api<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init);
   const data = await response.json().catch(() => ({}));
@@ -128,7 +131,7 @@ function AddBook({
 }: {
   series: string[];
   disabled: boolean;
-  onAdd: (book: Candidate & { series: string; status: BookStatus }) => Promise<boolean>;
+  onAdd: (book: Candidate & { series: string; status: BookStatus; nowLine: string }) => Promise<boolean>;
 }) {
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
@@ -138,6 +141,7 @@ function AddBook({
   const [author, setAuthor] = useState("");
   const [shelf, setShelf] = useState("");
   const [status, setStatus] = useState<BookStatus>("reading");
+  const [nowLine, setNowLine] = useState("");
   const [error, setError] = useState("");
 
   async function search(event: FormEvent) {
@@ -163,12 +167,20 @@ function AddBook({
   async function add(event: FormEvent) {
     event.preventDefault();
     if (!picked) return;
-    const added = await onAdd({ title, author, coverUrl: picked.coverUrl, series: shelf, status });
+    const added = await onAdd({
+      title,
+      author,
+      coverUrl: picked.coverUrl,
+      series: shelf,
+      status,
+      nowLine: status === "reading" ? nowLine : "",
+    });
     if (!added) return;
     setQuery("");
     setResults(null);
     setPicked(null);
     setShelf("");
+    setNowLine("");
   }
 
   return (
@@ -239,6 +251,18 @@ function AddBook({
               ))}
             </select>
           </label>
+          {status === "reading" && (
+            <label className="flex flex-col gap-2 sm:col-span-2">
+              <span className={LABEL}>Homepage tagline (optional)</span>
+              <Input
+                value={nowLine}
+                onChange={(e) => setNowLine(e.target.value)}
+                maxLength={NOW_LINE_MAX}
+                placeholder={NOW_LINE_HINT}
+              />
+              <span className="text-sm text-muted-foreground">Goes after &ldquo;Reading {title},&rdquo;</span>
+            </label>
+          )}
           <Button type="submit" disabled={disabled} className="sm:col-span-2">
             {disabled && <Loader2 className="animate-spin" />}
             Add to the shelf
@@ -249,15 +273,57 @@ function AddBook({
   );
 }
 
+/** The words after "Reading <title>," on the homepage. Saving it empty leaves just the title. */
+function NowLineForm({
+  book,
+  disabled,
+  onSave,
+}: {
+  book: Book;
+  disabled: boolean;
+  onSave: (nowLine: string) => void;
+}) {
+  const saved = book.nowLine ?? "";
+  const [line, setLine] = useState(saved);
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSave(line);
+      }}
+      className="flex basis-full flex-col gap-2 pb-1"
+    >
+      <label htmlFor={`now-line-${book.id}`} className="text-sm text-muted-foreground">
+        Homepage tagline, after &ldquo;Reading {book.title},&rdquo;
+      </label>
+      <div className="flex gap-2">
+        <Input
+          id={`now-line-${book.id}`}
+          value={line}
+          onChange={(e) => setLine(e.target.value)}
+          maxLength={NOW_LINE_MAX}
+          placeholder={NOW_LINE_HINT}
+        />
+        <Button type="submit" variant="outline" disabled={disabled || line.trim() === saved}>
+          Save
+        </Button>
+      </div>
+    </form>
+  );
+}
+
 function BookRow({
   book,
   disabled,
   onStatus,
+  onNowLine,
   onRemove,
 }: {
   book: Book;
   disabled: boolean;
   onStatus: (status: BookStatus) => void;
+  onNowLine: (nowLine: string) => void;
   onRemove: () => void;
 }) {
   const [confirming, setConfirming] = useState(false);
@@ -304,6 +370,10 @@ function BookRow({
             <Trash2 />
           </Button>
         </div>
+      )}
+      {book.status === "reading" && (
+        // Keyed by the saved tagline, so the box picks up the tidied version after a save.
+        <NowLineForm key={book.nowLine ?? ""} book={book} disabled={disabled} onSave={onNowLine} />
       )}
     </li>
   );
@@ -399,6 +469,7 @@ export function LibraryEditor() {
                 book={book}
                 disabled={saving}
                 onStatus={(status) => save({ op: "status", id: book.id, status })}
+                onNowLine={(nowLine) => save({ op: "nowLine", id: book.id, nowLine })}
                 onRemove={() => save({ op: "remove", id: book.id })}
               />
             ))}

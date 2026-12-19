@@ -13,8 +13,9 @@ const COVER_MAX_EDGE = 600;
 const COVER_MAX_BYTES = 8_000_000;
 
 export type Edit =
-    | { op: "add"; title: string; author: string; series?: string; status: BookStatus; coverUrl: string }
+    | { op: "add"; title: string; author: string; series?: string; status: BookStatus; coverUrl: string; nowLine?: string }
     | { op: "status"; id: number; status: BookStatus }
+    | { op: "nowLine"; id: number; nowLine?: string }
     | { op: "remove"; id: number };
 
 export interface SaveResult {
@@ -37,6 +38,15 @@ function text(value: unknown, field: string, max: number, required = true): stri
     return clean;
 }
 
+/** The card writes "Reading <title>, " itself, so drop a typed comma and close the sentence. */
+function nowLine(value: unknown): string | undefined {
+    const line = text(value, "Tagline", 160, false).replace(/^[,\s]+/, "");
+    if (!line) return undefined;
+    return /[.!?…)]$/.test(line) ? line : `${line}.`;
+}
+
+const today = () => new Date().toISOString().slice(0, 10);
+
 /** Checks an untrusted request body and narrows it to an Edit. */
 export function parseEdit(body: unknown): Edit {
     const input = (body ?? {}) as Record<string, unknown>;
@@ -50,13 +60,15 @@ export function parseEdit(body: unknown): Edit {
             series: text(input.series, "Series", 120, false) || undefined,
             status: input.status,
             coverUrl: text(input.coverUrl, "Cover", 500),
+            nowLine: nowLine(input.nowLine),
         };
     }
 
-    if (input.op === "status" || input.op === "remove") {
+    if (input.op === "status" || input.op === "nowLine" || input.op === "remove") {
         if (!Number.isInteger(input.id)) throw new EditError("Unknown book.");
         const id = input.id as number;
         if (input.op === "remove") return { op: "remove", id };
+        if (input.op === "nowLine") return { op: "nowLine", id, nowLine: nowLine(input.nowLine) };
         if (!isStatus(input.status)) throw new EditError("Pick a status.");
         return { op: "status", id, status: input.status };
     }
@@ -130,6 +142,8 @@ async function plan(books: Book[], edit: Edit): Promise<{ books: Book[]; message
             coverUrl: `/library/${file}`,
             status: edit.status,
             buyLink: `https://www.amazon.in/s?k=${encodeURIComponent(`${edit.title} ${edit.author}`)}`,
+            ...(edit.nowLine ? { nowLine: edit.nowLine } : {}),
+            ...(edit.status === "reading" ? { nowUpdated: today() } : {}),
         };
         return {
             books: [...books, book],
@@ -150,9 +164,25 @@ async function plan(books: Book[], edit: Edit): Promise<{ books: Book[]; message
         };
     }
 
+    if (edit.op === "nowLine") {
+        if (book.nowLine === edit.nowLine) throw new EditError("It already has that tagline.");
+        // An undefined nowLine is left out of the JSON, which is how a tagline is cleared.
+        const changed = { ...book, nowLine: edit.nowLine, nowUpdated: today() };
+        return {
+            books: books.map((b) => (b === book ? changed : b)),
+            message: `chore(library): ${edit.nowLine ? "set" : "clear"} the tagline for "${book.title}"`,
+            changes: [],
+        };
+    }
+
     if (book.status === edit.status) throw new EditError("It already has that status.");
+    const changed = {
+        ...book,
+        status: edit.status,
+        ...(edit.status === "reading" ? { nowUpdated: today() } : {}),
+    };
     return {
-        books: books.map((b) => (b === book ? { ...b, status: edit.status } : b)),
+        books: books.map((b) => (b === book ? changed : b)),
         message: `chore(library): mark "${book.title}" as ${edit.status}`,
         changes: [],
     };

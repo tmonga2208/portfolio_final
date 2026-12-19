@@ -356,7 +356,8 @@
     "author": "Karthik Rangappa",
     "coverUrl": "/library/a-beginners-guide-to-the-indian-stock-market.jpg",
     "status": "read",
-    "buyLink": "https://www.amazon.in/Beginners-Indian-Creator-Zerodha-Varsity/dp/936989876X"
+    "buyLink": "https://www.amazon.in/Beginners-Indian-Creator-Zerodha-Varsity/dp/936989876X",
+    "nowLine": "so my savings can stop just sitting there looking cute."
   },
   {
     "id": 41,
@@ -372,6 +373,7 @@
     "author": "David Joseph Schwartz",
     "coverUrl": "/library/the-magic-of-thinking-big-42.jpg",
     "status": "reading",
-    "buyLink": "https://www.amazon.in/s?k=The%20Magic%20of%20Thinking%20Big%20David%20Joseph%20Schwartz"
+    "buyLink": "https://www.amazon.in/s?k=The%20Magic%20of%20Thinking%20Big%20David%20Joseph%20Schwartz",
+    "nowLine": "so my goals can stop fitting comfortably on a sticky note."
   }
 ]
