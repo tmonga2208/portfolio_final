@@ -365,5 +365,13 @@
     "coverUrl": "/library/the-sun-and-the-star-41.jpg",
     "status": "chose not to finish",
     "buyLink": "https://www.amazon.in/s?k=The%20Sun%20and%20the%20Star%20Rick%20Riordan%2C%20Mark%20Oshiro"
+  },
+  {
+    "id": 42,
+    "title": "The Magic of Thinking Big",
+    "author": "David Joseph Schwartz",
+    "coverUrl": "/library/the-magic-of-thinking-big-42.jpg",
+    "status": "reading",
+    "buyLink": "https://www.amazon.in/s?k=The%20Magic%20of%20Thinking%20Big%20David%20Joseph%20Schwartz"
   }
 ]
